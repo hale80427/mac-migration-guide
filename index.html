@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mac 換機指南｜用 Thunderbolt 線快速搬家</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --ink: #1a1a1a;
+    --ink-soft: #555;
+    --accent: #2563eb;
+    --accent-soft: #eff4ff;
+    --warn: #b45309;
+    --warn-soft: #fef6e7;
+    --ok: #047857;
+    --ok-soft: #ecfdf5;
+    --line: #e5e5e0;
+    --muted: #888;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Helvetica Neue", "Microsoft JhengHei", sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  header h1 {
+    font-size: 28px;
+    margin: 0 0 8px;
+    letter-spacing: 0.02em;
+  }
+  header .subtitle {
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+
+  /* BLUF 重點卡 */
+  .bluf {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+  }
+  .bluf .label {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .bluf p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--ink);
+  }
+
+  /* 區塊大標 */
+  h2 {
+    font-size: 22px;
+    margin: 56px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ink);
+    letter-spacing: 0.02em;
+  }
+
+  /* 步驟卡 */
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .step .step-num {
+    display: inline-block;
+    background: var(--ink);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .step h3 {
+    margin: 0 0 14px;
+    font-size: 18px;
+  }
+  .step ul, .step ol {
+    margin: 0;
+    padding-left: 22px;
+  }
+  .step li {
+    margin-bottom: 8px;
+  }
+  .step li:last-child { margin-bottom: 0; }
+  .step ul ul {
+    margin-top: 6px;
+    padding-left: 20px;
+  }
+
+  /* 前置準備 checklist */
+  .checklist {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+  .checklist ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .checklist li {
+    padding-left: 30px;
+    position: relative;
+    margin-bottom: 14px;
+  }
+  .checklist li:last-child { margin-bottom: 0; }
+  .checklist li::before {
+    content: "☐";
+    position: absolute;
+    left: 0;
+    top: -2px;
+    font-size: 20px;
+    color: var(--accent);
+  }
+
+  /* 提示 / 警告 box */
+  .callout {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0 0;
+    font-size: 15px;
+  }
+  .callout.tip {
+    background: var(--ok-soft);
+    border-left: 3px solid var(--ok);
+    color: #064e3b;
+  }
+  .callout.warn {
+    background: var(--warn-soft);
+    border-left: 3px solid var(--warn);
+    color: #5b3a00;
+  }
+  .callout strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+  }
+
+  /* 備用方案 */
+  .backup {
+    background: #f5f5f0;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-top: 12px;
+  }
+  .backup h3 {
+    margin: 16px 0 8px;
+    font-size: 16px;
+  }
+  .backup h3:first-child { margin-top: 0; }
+  .backup p {
+    margin: 0 0 6px;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+
+  /* 結尾追問 */
+  .followup {
+    margin-top: 48px;
+    padding: 20px 24px;
+    background: #fffbea;
+    border: 1px dashed #d4b800;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #5b4900;
+  }
+
+  /* 連結來源樣式 */
+  a.src {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 12px;
+    background: var(--accent-soft);
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 4px;
+    white-space: nowrap;
+  }
+  a.src:hover { text-decoration: underline; }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 32px 16px 60px; }
+    header h1 { font-size: 24px; }
+    h2 { font-size: 19px; }
+    .step, .checklist, .backup { padding: 18px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Mac 換機指南</h1>
+  <div class="subtitle">用 Thunderbolt 線 ＋ 系統移轉輔助程式，把舊 Mac 整包搬到新 Mac</div>
+</header>
+
+<div class="bluf">
+  <div class="label">先說重點</div>
+  <p>用「<strong>系統移轉輔助程式</strong>」搭配手上的 <strong>Thunderbolt 線</strong>，從舊 Mac 把帳號、App 和檔案直接倒到新 Mac，速度比 Wi‑Fi 快非常多。下面分「前置準備」與「實際操作步驟」，照著做就可以。</p>
+</div>
+
+<h2>① 開始前要先準備什麼</h2>
+
+<div class="checklist">
+  <ul>
+    <li>兩台電腦都先<strong>插上電源</strong>，避免中途沒電中斷。</li>
+    <li>儘量都更新到<strong>最新 macOS 版本</strong>（至少要在 OS X Lion 之後才支援完整移轉）。</li>
+    <li>把兩台 Mac 上的<strong>防毒、防火牆或 VPN 暫時關閉</strong>，以免擋住移轉連線。</li>
+    <li>準備好「<strong>舊 Mac 管理者帳號密碼</strong>」與「<strong>新 Mac 的登入密碼</strong>」。</li>
+    <li>關掉兩台機器上正在跑的 App，<strong>桌面保持乾淨</strong>，避免檔案被佔用。</li>
+  </ul>
+</div>
+
+<div class="callout tip">
+  <strong>建議</strong>
+  你有 Thunderbolt 線，<strong>全程用線連接，不要只靠 Wi‑Fi</strong>，這樣會又快又穩。
+</div>
+
+<h2>② 用 Thunderbolt ＋ 系統移轉輔助程式</h2>
+
+<div class="step">
+  <span class="step-num">STEP 1</span>
+  <h3>先把兩台 Mac 用 Thunderbolt 接起來</h3>
+  <ul>
+    <li>把 Thunderbolt 線插到兩台 Mac 的 Thunderbolt 埠
+      <ul>
+        <li>USB‑C 形狀的就是 Thunderbolt 3 / 4</li>
+        <li>舊款可能是雷電圖示的 Mini DisplayPort</li>
+      </ul>
+    </li>
+    <li>建議在<strong>「打開系統移轉輔助程式『前』」</strong>就先接好線，避免系統預設走 Wi‑Fi。</li>
+  </ul>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 2</span>
+  <h3>在「新 Mac」開啟系統移轉輔助程式</h3>
+  <ul>
+    <li><strong>新 Mac 還在第一次開機設定流程：</strong>
+      <ul>
+        <li>過完語言、Wi‑Fi、Data &amp; Privacy 等畫面後，會跳出「從 Mac、Time Machine 備份或啟動磁碟轉移資訊」</li>
+        <li>選「<strong>從 Mac、Time Machine 備份或啟動磁碟</strong>」</li>
+      </ul>
+    </li>
+    <li><strong>新 Mac 已經設定好了：</strong>
+      <ul>
+        <li>Finder → 應用程式 → 工具程式 → 開啟「<strong>系統移轉輔助程式</strong>」</li>
+        <li>選「從另一部 Mac 或從 Time Machine 備份」</li>
+      </ul>
+    </li>
+  </ul>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 3</span>
+  <h3>在「舊 Mac」開啟系統移轉輔助程式</h3>
+  <ul>
+    <li>一樣在「應用程式 → 工具程式 → 系統移轉輔助程式」。</li>
+    <li>這次要選「<strong>移轉到另一部 Mac</strong>」（代表舊機是「來源」）。</li>
+    <li>依畫面提示輸入管理者密碼，允許開始移轉。</li>
+  </ul>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 4</span>
+  <h3>兩台配對與確認連線</h3>
+  <ul>
+    <li>新 Mac 上會偵測到舊 Mac，畫面可能顯示一組 <strong>6 位數代碼</strong>，確認兩邊一樣就按繼續。</li>
+    <li>正常的話，系統會顯示「<strong>連線：Thunderbolt</strong>」，這表示確實是走線在傳輸，不是 Wi‑Fi。</li>
+  </ul>
+
+  <div class="callout warn">
+    <strong>如果看起來像是在用 Wi‑Fi</strong>
+    先<strong>關掉兩台的 Wi‑Fi</strong>，再重開移轉助手，強迫它走線路（Thunderbolt Bridge）。
+  </div>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 5</span>
+  <h3>選擇要移轉的內容</h3>
+  <ul>
+    <li>系統會掃描舊 Mac，讓你勾選要搬的內容：使用者帳號、應用程式、其他檔案與設定。</li>
+    <li><strong>建議整包搬</strong>：至少勾「<strong>主要使用者帳號</strong>」＋「<strong>應用程式</strong>」，新 Mac 開機後就是熟悉的桌面，App 也都在。</li>
+    <li>確認右下角預估容量和時間，沒問題就按「<strong>繼續</strong>」開始傳輸。</li>
+  </ul>
+</div>
+
+<div class="step">
+  <span class="step-num">STEP 6</span>
+  <h3>等待完成，兩台都不要動</h3>
+  <ul>
+    <li>傳輸時間依資料量而定：幾十 GB 可能半小時內，幾百 GB 可能要數小時，但 <strong>Thunderbolt 比 Wi‑Fi 快非常多</strong>。</li>
+    <li>過程中：<strong>不要關機、不要拔線、不要讓兩台進入睡眠</strong>。如有需要，把「節能設定」改成螢幕可睡、但電腦不要睡。</li>
+    <li>完成後，新 Mac 會顯示移轉完成畫面，用舊 Mac 的帳號登入新 Mac，檔案與設定都會在原本位置。</li>
+  </ul>
+</div>
+
+<h2>③ 備用方案（如果中間出狀況）</h2>
+
+<div class="backup">
+  <h3>方案 A：Time Machine 備份還原</h3>
+  <p>用外接硬碟做 Time Machine 備份 → 新 Mac 從備份還原。</p>
+  <p><strong>優點：</strong>也算完整換機，未來也可以繼續拿來備份用。</p>
+
+  <h3>方案 B：手動搬資料（外接硬碟 / 雲端）</h3>
+  <p>只搬文件、桌面、照片等檔案，不搬系統和 App。</p>
+  <p><strong>適合：</strong>想重新整理環境、不要把舊系統的雜物帶過來的情境。</p>
+</div>
+
+<div class="followup">
+  <strong>需要更精準的步驟？</strong><br>
+  告訴我你兩台 Mac 的<strong>型號（大概年份）</strong>和 <strong>macOS 版本</strong>，我可以幫你寫一份完全對應你機型的逐步操作清單。
+</div>
+
+<footer>
+  Made with care · 適用 macOS 系統移轉輔助程式
+</footer>
+
+</div>
+</body>
+</html>
